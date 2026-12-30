@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>DECAY STUDIO — Cinematic Launch Films & Visual Campaigns</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #070709;
+    --surface: #0f1014;
+    --surface-2: #16181f;
+    --line: rgba(255, 255, 255, 0.08);
+    --text: #f3f2ee;
+    --muted: #9898a3;
+    --gold: #d9b978;
+    --cyan: #6fe3f2;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  a { color: inherit; text-decoration: none; }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 0 28px; }
+
+  /* Header */
+  header {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+    background: rgba(7, 7, 9, 0.72);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav {
+    display: flex; align-items: center; justify-content: space-between;
+    height: 70px;
+  }
+  .brand {
+    display: flex; align-items: center; gap: 10px;
+    font-weight: 600; letter-spacing: 0.16em; font-size: 13px; text-transform: uppercase;
+  }
+  .brand-dot {
+    width: 8px; height: 8px; border-radius: 50%; background: var(--gold);
+    box-shadow: 0 0 14px rgba(217, 185, 120, 0.8);
+  }
+  .nav-links { display: flex; align-items: center; gap: 28px; font-size: 13px; color: var(--muted); }
+  .nav-links a:hover { color: var(--text); }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 12px 22px; border-radius: 999px; font-size: 13px; font-weight: 600;
+    letter-spacing: 0.02em; transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+    cursor: pointer; border: 1px solid transparent;
+  }
+  .btn-primary {
+    background: var(--text); color: #08080a;
+  }
+  .btn-primary:hover { background: var(--gold); transform: translateY(-1px); }
+  .btn-ghost {
+    background: rgba(255,255,255,0.04); color: var(--text); border-color: var(--line);
+  }
+  .btn-ghost:hover { border-color: rgba(255,255,255,0.28); background: rgba(255,255,255,0.08); }
+
+  /* Hero */
+  .hero {
+    padding: 132px 0 80px;
+    position: relative;
+  }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 6px 14px; border-radius: 999px;
+    border: 1px solid rgba(217, 185, 120, 0.3);
+    background: rgba(217, 185, 120, 0.07);
+    color: var(--gold); font-size: 11px; font-weight: 600;
+    letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 24px;
+  }
+  h1 {
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-weight: 400; font-size: clamp(46px, 7vw, 86px);
+    line-height: 0.98; letter-spacing: -0.02em; max-width: 920px;
+    margin-bottom: 24px;
+  }
+  h1 em { font-style: italic; color: var(--gold); }
+  .lead {
+    font-size: clamp(16px, 1.8vw, 19px); color: var(--muted);
+    max-width: 640px; margin-bottom: 34px; font-weight: 300;
+  }
+  .hero-cta { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 52px; }
+
+  /* Showreel Frame */
+  .reel-shell {
+    position: relative; border-radius: 20px; overflow: hidden;
+    border: 1px solid var(--line); background: #000;
+    box-shadow: 0 36px 90px rgba(0, 0, 0, 0.72);
+    aspect-ratio: 16 / 9;
+  }
+  .reel-shell video {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+  }
+  .reel-bar {
+    position: absolute; bottom: 18px; left: 20px; right: 20px;
+    display: flex; align-items: center; justify-content: space-between;
+    pointer-events: none;
+  }
+  .reel-tag {
+    padding: 8px 14px; border-radius: 999px;
+    background: rgba(7, 7, 9, 0.72); backdrop-filter: blur(12px);
+    border: 1px solid var(--line); font-size: 11px; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--text);
+  }
+  .sound-btn {
+    pointer-events: auto; padding: 8px 16px; border-radius: 999px;
+    background: rgba(7, 7, 9, 0.78); backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.2); color: var(--text);
+    font-size: 12px; cursor: pointer;
+  }
+  .sound-btn:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* Metrics strip */
+  .metrics {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
+    margin-top: 28px;
+  }
+  .metric {
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: 14px; padding: 20px 22px;
+  }
+  .metric strong {
+    display: block; font-size: 26px; font-weight: 600; color: var(--text);
+    letter-spacing: -0.02em; margin-bottom: 4px;
+  }
+  .metric span { font-size: 12px; color: var(--muted); }
+
+  /* Sections */
+  section { padding: 88px 0; border-top: 1px solid var(--line); }
+  .sec-head {
+    display: flex; align-items: flex-end; justify-content: space-between;
+    gap: 24px; margin-bottom: 44px; flex-wrap: wrap;
+  }
+  h2 {
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-weight: 400; font-size: clamp(36px, 4.8vw, 56px); line-height: 1.04;
+  }
+  .sec-sub { color: var(--muted); max-width: 460px; font-size: 15px; }
+
+  /* Portfolio Grid */
+  .grid-work {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px;
+  }
+  .work-card {
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: 16px; overflow: hidden;
+    transition: border-color 0.25s ease, transform 0.25s ease;
+  }
+  .work-card:hover { border-color: rgba(217, 185, 120, 0.45); transform: translateY(-3px); }
+  .work-media {
+    position: relative; aspect-ratio: 16 / 9; background: #000; overflow: hidden;
+  }
+  .work-media video {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+  }
+  .work-info {
+    padding: 18px 20px; display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  }
+  .work-cat {
+    font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold);
+    margin-bottom: 4px;
+  }
+  .work-title { font-size: 16px; font-weight: 500; }
+  .work-pill {
+    font-size: 11px; padding: 5px 10px; border-radius: 999px;
+    border: 1px solid var(--line); color: var(--muted); white-space: nowrap;
+  }
+
+  /* Pricing */
+  .pricing { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .tier {
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: 18px; padding: 32px 28px; display: flex; flex-direction: column;
+  }
+  .tier.featured {
+    background: linear-gradient(180deg, rgba(217, 185, 120, 0.10), rgba(15, 16, 20, 0.96) 55%);
+    border-color: rgba(217, 185, 120, 0.5);
+  }
+  .tier-badge {
+    font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold);
+    margin-bottom: 12px; font-weight: 600;
+  }
+  .tier h3 { font-size: 22px; font-weight: 600; margin-bottom: 8px; }
+  .tier-desc { font-size: 14px; color: var(--muted); margin-bottom: 24px; min-height: 44px; }
+  .price {
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-size: 54px; line-height: 1; margin-bottom: 24px;
+  }
+  .price span { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14px; color: var(--muted); }
+  .features { list-style: none; display: grid; gap: 11px; margin-bottom: 30px; font-size: 14px; color: #d7d6d2; flex: 1; }
+  .features li::before { content: "→ "; color: var(--gold); font-weight: 600; }
+
+  /* Free Sample Box */
+  .cta-box {
+    background: linear-gradient(135deg, #13151d, #0b0c10);
+    border: 1px solid rgba(217, 185, 120, 0.35);
+    border-radius: 22px; padding: 54px 44px; text-align: center;
+  }
+  .cta-box h2 { margin-bottom: 14px; }
+  .cta-box p { color: var(--muted); max-width: 580px; margin: 0 auto 28px; font-size: 16px; }
+  .cta-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 14px; }
+
+  footer {
+    padding: 36px 0 54px; border-top: 1px solid var(--line);
+    color: var(--muted); font-size: 13px;
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+  }
+
+  @media (max-width: 900px) {
+    .metrics { grid-template-columns: repeat(2, 1fr); }
+    .grid-work, .pricing { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+    .cta-box { padding: 36px 22px; }
+  }
+</style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#"><span class="brand-dot"></span> DECAY STUDIO</a>
+      <nav class="nav-links">
+        <a href="#work">Showreel & Work</a>
+        <a href="#pricing">Packages</a>
+        <a href="#sample">Free 5s Preview</a>
+      </nav>
+      <a class="btn btn-primary" href="#sample">Get Free 5s Preview</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap hero">
+      <div class="eyebrow">Cinematic Commercial Production · 48-Hour Delivery</div>
+      <h1>Flagship launch films.<br/><em>Without</em> the $25,000 agency wait.</h1>
+      <p class="lead">
+        We produce cinema-grade 1080p launch trailers, product commercials, and campaign visuals for Web3 protocols, AI startups, luxury e-commerce, and hospitality brands — delivered in 48 hours on dedicated H200 GPU pipelines.
+      </p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#sample">Request a Free 5-Second Brand Clip</a>
+        <a class="btn btn-ghost" href="#pricing">View Packages & Monthly Plans</a>
+      </div>
+
+      <div class="reel-shell">
+        <video id="heroReel" src="studio_showreel_2027_hd.mp4" poster="kf_01_rwa_diamond.jpg" autoplay muted loop playsinline></video>
+        <div class="reel-bar">
+          <div class="reel-tag">2027 Commercial Showreel · 6 Sectors · 1080p 24fps</div>
+          <button class="sound-btn" id="soundToggle" type="button">Unmute Audio</button>
+        </div>
+      </div>
+
+      <div class="metrics">
+        <div class="metric"><strong>48 Hours</strong><span>Concept to final 1080p master</span></div>
+        <div class="metric"><strong>10x Lower</strong><span>Cost vs. traditional production</span></div>
+        <div class="metric"><strong>100% Custom</strong><span>Built around your product & identity</span></div>
+        <div class="metric"><strong>Zero Risk</strong><span>See a custom 5s clip before you pay</span></div>
+      </div>
+    </div>
+
+    <section id="work">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>Built for brands that<br/>need <em>instant</em> authority.</h2>
+          <p class="sec-sub">Hover or tap any piece below. Every commercial is rendered in cinema 24fps lighting tailored to your product, palette, and launch goal.</p>
+        </div>
+
+        <div class="grid-work">
+          <article class="work-card">
+            <div class="work-media">
+              <video src="01_rwa_diamond_launch.mp4" poster="kf_01_rwa_diamond.jpg" muted loop playsinline autoplay></video>
+            </div>
+            <div class="work-info">
+              <div>
+                <div class="work-cat">Fintech · RWA · Token Launch</div>
+                <div class="work-title">Institutional Vault & Asset Reveal</div>
+              </div>
+              <span class="work-pill">1080p · 24fps</span>
+            </div>
+          </article>
+
+          <article class="work-card">
+            <div class="work-media">
+              <video src="02_lux_watch_commercial.mp4" poster="kf_02_lux_watch.jpg" muted loop playsinline autoplay></video>
+            </div>
+            <div class="work-info">
+              <div>
+                <div class="work-cat">Luxury E-Commerce · Hardware</div>
+                <div class="work-title">Macro Product Film — Chronograph</div>
+              </div>
+              <span class="work-pill">1080p · 24fps</span>
+            </div>
+          </article>
+
+          <article class="work-card">
+            <div class="work-media">
+              <video src="03_ai_saas_fieldcast.mp4" poster="kf_03_ai_core.jpg" muted loop playsinline autoplay></video>
+            </div>
+            <div class="work-info">
+              <div>
+                <div class="work-cat">AI · Enterprise SaaS</div>
+                <div class="work-title">Keynote Engine — Document to Data</div>
+              </div>
+              <span class="work-pill">1080p · 24fps</span>
+            </div>
+          </article>
+
+          <article class="work-card">
+            <div class="work-media">
+              <video src="04_lux_perfume_commercial.mp4" poster="kf_04_lux_perfume.jpg" muted loop playsinline autoplay></video>
+            </div>
+            <div class="work-info">
+              <div>
+                <div class="work-cat">Beauty · Fragrance · DTC</div>
+                <div class="work-title">Botanical Amber Ad Film</div>
+              </div>
+              <span class="work-pill">1080p · 24fps</span>
+            </div>
+          </article>
+
+          <article class="work-card">
+            <div class="work-media">
+              <video src="05_web3_cyber_launch.mp4" poster="kf_05_web3_cyber.jpg" muted loop playsinline autoplay></video>
+            </div>
+            <div class="work-info">
+              <div>
+                <div class="work-cat">Web3 · Gaming · Collectibles</div>
+                <div class="work-title">Midnight Neon Launch Teaser</div>
+              </div>
+              <span class="work-pill">1080p · 24fps</span>
+            </div>
+          </article>
+
+          <article class="work-card">
+            <div class="work-media">
+              <video src="06_lux_villa_commercial.mp4" poster="kf_06_lux_villa.jpg" muted loop playsinline autoplay></video>
+            </div>
+            <div class="work-info">
+              <div>
+                <div class="work-cat">Hospitality · Luxury Real Estate</div>
+                <div class="work-title">Twilight Coastal Residence Film</div>
+              </div>
+              <span class="work-pill">1080p · 24fps</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>Simple, fixed pricing.<br/>Pay per launch or <em>subscribe</em>.</h2>
+          <p class="sec-sub">Start with a single launch pack or lock in a predictable monthly creative studio for continuous ads, product drops, and social campaigns.</p>
+        </div>
+
+        <div class="pricing">
+          <div class="tier">
+            <div class="tier-badge">One-Time Package</div>
+            <h3>Launch Pack</h3>
+            <p class="tier-desc">Everything needed to launch a product, token, or collection with immediate authority.</p>
+            <div class="price">$490 <span>/ once</span></div>
+            <ul class="features">
+              <li>15-second 1080p cinematic launch trailer</li>
+              <li>4 high-resolution campaign visuals (16:9 & 9:16)</li>
+              <li>Custom soundscape + clean social exports</li>
+              <li>Delivered in 48 hours · 2 revision rounds</li>
+              <li>Full commercial rights included</li>
+            </ul>
+            <a class="btn btn-ghost" href="mailto:muhammet@decaylabs.online?subject=Launch%20Pack%20(%24490)%20Inquiry">Book Launch Pack</a>
+          </div>
+
+          <div class="tier featured">
+            <div class="tier-badge">Most Popular · Monthly Retainer</div>
+            <h3>Monthly Studio</h3>
+            <p class="tier-desc">Your dedicated cinematic production partner for paid ads, X/Instagram drops, and releases.</p>
+            <div class="price">$990 <span>/ month</span></div>
+            <ul class="features">
+              <li>4 custom cinematic video ads every month (up to 15s each)</li>
+              <li>12 studio-grade campaign visuals per month</li>
+              <li>Horizontal (X/YouTube) + Vertical (Reels/TikTok) formats</li>
+              <li>Priority 48-hour turnaround per drop</li>
+              <li>Pause or cancel anytime · USDC or card/wire</li>
+            </ul>
+            <a class="btn btn-primary" href="mailto:muhammet@decaylabs.online?subject=Monthly%20Studio%20(%24990%2Fmo)%20Subscription">Start Monthly Plan</a>
+          </div>
+
+          <div class="tier">
+            <div class="tier-badge">High-Volume · Agency / Brand</div>
+            <h3>Growth Studio</h3>
+            <p class="tier-desc">For funded startups, e-commerce catalogs, and multi-product launch calendars.</p>
+            <div class="price">$2,490 <span>/ month</span></div>
+            <ul class="features">
+              <li>12 cinematic video commercials per month</li>
+              <li>30 high-res product & billboard campaign assets</li>
+              <li>Multiple A/B hook variations for paid acquisition</li>
+              <li>Dedicated Telegram / Slack production channel</li>
+              <li>24-hour rush turnaround + full brand lock</li>
+            </ul>
+            <a class="btn btn-ghost" href="mailto:muhammet@decaylabs.online?subject=Growth%20Studio%20(%242%2C490%2Fmo)%20Inquiry">Apply for Growth</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="sample">
+      <div class="wrap">
+        <div class="cta-box">
+          <div class="eyebrow">Zero-Risk Proof</div>
+          <h2>Want to see <em>your</em> brand in motion first?</h2>
+          <p>
+            Send us your website or product photo. Within 24 hours we will send back a custom 5-second cinema preview built specifically for your brand — completely free. If you love it, we build the full campaign.
+          </p>
+          <div class="cta-actions">
+            <a class="btn btn-primary" href="mailto:muhammet@decaylabs.online?subject=Free%205s%20Custom%20Preview%20Request&body=Brand%20/%20Website:%20%0AProduct%20or%20Launch%20Goal:%20">Email for Free 5s Preview</a>
+            <a class="btn btn-ghost" href="https://x.com/Decaylabss" target="_blank" rel="noopener">Follow on X</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="wrap">
+    <footer>
+      <div>© 2027 DECAY STUDIO · Cinematic Launch Production</div>
+      <div>muhammet@decaylabs.online · Base USDC / Card / Wire</div>
+    </footer>
+  </div>
+
+  <script>
+    const reel = document.getElementById('heroReel');
+    const btn = document.getElementById('soundToggle');
+    btn.addEventListener('click', () => {
+      reel.muted = !reel.muted;
+      btn.textContent = reel.muted ? 'Unmute Audio' : 'Mute Audio';
+      if (!reel.muted) reel.play();
+    });
+  </script>
+</body>
+</html>
